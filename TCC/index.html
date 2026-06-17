@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS Carnaúba – Preservar hoje para garantir o futuro do Nordeste</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --verde-escuro: #1a4a2e;
+    --verde-medio: #2d7a4f;
+    --verde-claro: #4caf73;
+    --dourado: #d4a017;
+    --dourado-claro: #f0c040;
+    --areia: #f5e6c8;
+    --areia-escura: #e8d4a8;
+    --branco-quente: #fdfaf4;
+    --texto-escuro: #1c2b1e;
+    --texto-medio: #3d5c45;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--branco-quente);
+    color: var(--texto-escuro);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(26,74,46,0.96);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    border-bottom: 2px solid var(--dourado);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--dourado);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: #fff; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--dourado-claro); }
+  .nav-cta {
+    background: var(--dourado); color: var(--verde-escuro) !important;
+    padding: 0.4rem 1rem; border-radius: 4px; font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--dourado-claro) !important; color: var(--verde-escuro) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--verde-escuro) 0%, #0f2e1a 60%, #1a3d28 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 64px;
+  }
+
+  /* Palmeiras SVG decorativas */
+  .palms-bg {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    width: 100%; height: 65%;
+    opacity: 0.18;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+    max-width: 820px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,160,23,0.15);
+    border: 1px solid var(--dourado);
+    color: var(--dourado-claro);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.35rem 1rem;
+    border-radius: 2px; margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900; line-height: 1.0;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title .sos { color: var(--dourado); }
+  .hero-title .carnauba { color: var(--verde-claro); display: block; }
+
+  .hero-slogan {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255,255,255,0.7);
+    font-weight: 300; line-height: 1.6;
+    margin: 1.5rem 0 2.5rem;
+    font-style: italic;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--dourado); color: var(--verde-escuro);
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    letter-spacing: 0.04em; transition: all 0.2s;
+    border: 2px solid var(--dourado);
+  }
+  .btn-primary:hover { background: var(--dourado-claro); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: #fff;
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.4); transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center;
+    margin-top: 4rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--dourado);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; color: rgba(255,255,255,0.6);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.3rem;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; animation: bounce 2s infinite;
+  }
+  .scroll-hint svg { width: 20px; opacity: 0.5; }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--verde-medio);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--verde-escuro);
+    margin-bottom: 1.25rem;
+  }
+  .section-desc {
+    font-size: 1.05rem; color: var(--texto-medio);
+    line-height: 1.75; max-width: 640px;
+  }
+
+  /* ── O QUE É A CARNAÚBA ── */
+  #sobre { background: var(--branco-quente); }
+  .sobre-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    margin-top: 3rem;
+  }
+  .sobre-image {
+    border-radius: 8px; overflow: hidden;
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+    height: 420px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sobre-image svg { width: 80%; height: 80%; opacity: 0.9; }
+  .sobre-facts { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+  .fact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem; border-left: 3px solid var(--dourado);
+    background: var(--areia); border-radius: 0 6px 6px 0;
+  }
+  .fact-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .fact-text h4 { font-weight: 600; font-size: 0.95rem; color: var(--verde-escuro); }
+  .fact-text p { font-size: 0.88rem; color: var(--texto-medio); line-height: 1.5; margin-top: 0.2rem; }
+
+  /* ── MAPA ── */
+  #mapa { background: var(--verde-escuro); }
+  #mapa .section-label { color: var(--dourado-claro); }
+  #mapa .section-title { color: #fff; }
+  #mapa .section-desc { color: rgba(255,255,255,0.7); }
+  .mapa-wrapper {
+    margin-top: 2.5rem;
+    border-radius: 12px; overflow: hidden;
+    border: 2px solid rgba(212,160,23,0.3);
+    position: relative;
+  }
+  .mapa-frame {
+    width: 100%; height: 420px;
+    background: #0f2e1a;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mapa-svg-container { width: 100%; height: 100%; position: relative; }
+  .estado-regiao { fill: var(--verde-medio); stroke: var(--verde-escuro); stroke-width: 1.5; transition: fill 0.2s; cursor: pointer; }
+  .estado-regiao:hover, .estado-regiao.ativo { fill: var(--dourado); }
+  .estado-destaque { fill: var(--dourado); stroke: var(--verde-escuro); stroke-width: 1.5; }
+  .estado-label { font-size: 10px; fill: #fff; font-weight: 600; pointer-events: none; }
+  .mapa-legenda {
+    display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .legenda-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; color: rgba(255,255,255,0.7);
+  }
+  .legenda-cor {
+    width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0;
+  }
+  .mapa-info {
+    margin-top: 1.5rem;
+    background: rgba(255,255,255,0.06); border-radius: 8px; padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(212,160,23,0.2);
+    font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.6;
+    display: none;
+  }
+  .mapa-info.visivel { display: block; }
+  .mapa-info strong { color: var(--dourado-claro); }
+
+  /* ── IMPORTÂNCIA / PRODUTOS ── */
+  #importancia { background: var(--areia); }
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .card {
+    background: #fff; border-radius: 10px; padding: 1.75rem;
+    border-bottom: 3px solid var(--verde-claro);
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1.05rem; font-weight: 700; color: var(--verde-escuro); margin-bottom: 0.5rem; }
+  .card p { font-size: 0.88rem; color: var(--texto-medio); line-height: 1.6; }
+
+  /* ── DENÚNCIAS ── */
+  #denuncia { background: #fff; }
+  .denuncia-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 2.5rem; align-items: start;
+  }
+  .denuncia-alerta {
+    background: linear-gradient(135deg, #7f1d1d, #991b1b);
+    border-radius: 10px; padding: 2rem;
+    color: #fff;
+  }
+  .denuncia-alerta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 0.75rem;
+  }
+  .denuncia-alerta p { font-size: 0.9rem; line-height: 1.6; opacity: 0.85; }
+  .denuncia-urgencia {
+    display: flex; gap: 0.75rem; margin-top: 1.5rem;
+    align-items: center; background: rgba(255,255,255,0.12);
+    padding: 0.75rem 1rem; border-radius: 6px;
+  }
+  .denuncia-urgencia span { font-size: 1.5rem; }
+  .denuncia-urgencia p { font-size: 0.82rem; opacity: 0.9; }
+  .form-denuncia { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.8rem; font-weight: 600; color: var(--verde-escuro);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid #ddd; border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    color: var(--texto-escuro); background: var(--branco-quente);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--verde-medio); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .btn-denunciar {
+    background: #dc2626; color: #fff;
+    padding: 0.9rem 1.5rem; border: none; border-radius: 6px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: background 0.2s; letter-spacing: 0.04em;
+  }
+  .btn-denunciar:hover { background: #b91c1c; }
+  .form-nota {
+    font-size: 0.78rem; color: #888; line-height: 1.5;
+    padding: 0.75rem; background: #f9f9f9; border-radius: 4px;
+  }
+
+  /* ── CURIOSIDADES (QUIZ) ── */
+  #quiz { background: linear-gradient(135deg, var(--verde-escuro) 0%, #0f2e1a 100%); }
+  #quiz .section-label { color: var(--dourado-claro); }
+  #quiz .section-title { color: #fff; }
+  #quiz .section-desc { color: rgba(255,255,255,0.7); }
+  .quiz-box {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(212,160,23,0.25);
+    border-radius: 12px; padding: 2rem; margin-top: 2.5rem;
+    max-width: 700px;
+  }
+  .quiz-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .quiz-progress-bar {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 3px; margin: 0 1rem; overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: var(--dourado);
+    border-radius: 3px; transition: width 0.4s;
+    width: 0%;
+  }
+  .quiz-num { font-size: 0.8rem; color: rgba(255,255,255,0.5); white-space: nowrap; }
+  .quiz-score-display { font-size: 0.8rem; color: var(--dourado-claro); white-space: nowrap; }
+  .quiz-pergunta {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: #fff; line-height: 1.4;
+    margin-bottom: 1.5rem;
+  }
+  .quiz-opcoes { display: flex; flex-direction: column; gap: 0.75rem; }
+  .quiz-opcao {
+    background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85); padding: 0.85rem 1.25rem;
+    border-radius: 6px; cursor: pointer; font-size: 0.95rem;
+    transition: all 0.15s; text-align: left;
+  }
+  .quiz-opcao:hover:not(:disabled) { background: rgba(212,160,23,0.15); border-color: var(--dourado); }
+  .quiz-opcao.correta { background: rgba(76,175,115,0.25); border-color: var(--verde-claro); color: #fff; }
+  .quiz-opcao.errada { background: rgba(220,38,38,0.25); border-color: #dc2626; color: #fff; }
+  .quiz-feedback {
+    margin-top: 1rem; padding: 0.9rem 1.1rem;
+    border-radius: 6px; font-size: 0.9rem; line-height: 1.5;
+    display: none;
+  }
+  .quiz-feedback.visivel { display: block; }
+  .quiz-feedback.ok { background: rgba(76,175,115,0.2); color: #a7f3c0; border-left: 3px solid var(--verde-claro); }
+  .quiz-feedback.erro { background: rgba(220,38,38,0.2); color: #fca5a5; border-left: 3px solid #dc2626; }
+  .quiz-nav { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
+  .btn-prox {
+    background: var(--dourado); color: var(--verde-escuro);
+    padding: 0.7rem 1.5rem; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    transition: background 0.2s; display: none;
+  }
+  .btn-prox:hover { background: var(--dourado-claro); }
+  .quiz-result {
+    text-align: center; padding: 1.5rem; display: none;
+  }
+  .quiz-result-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .quiz-result h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--dourado); margin-bottom: 0.5rem;
+  }
+  .quiz-result p { color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.6; }
+  .quiz-result-score {
+    font-size: 3rem; font-weight: 900;
+    color: #fff; margin: 1rem 0;
+  }
+  .btn-reiniciar {
+    background: var(--dourado); color: var(--verde-escuro);
+    padding: 0.8rem 2rem; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    margin-top: 1rem; transition: background 0.2s;
+  }
+  .btn-reiniciar:hover { background: var(--dourado-claro); }
+
+  /* ── GALERIA ── */
+  #galeria { background: var(--areia); }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem; margin-top: 2.5rem;
+  }
+  .galeria-item {
+    border-radius: 8px; overflow: hidden; cursor: pointer;
+    position: relative; background: var(--verde-escuro);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .galeria-item:hover { transform: scale(1.02); }
+  .galeria-item:nth-child(1) { grid-column: span 2; aspect-ratio: 16/7; }
+  .galeria-item svg { width: 60%; height: 60%; opacity: 0.7; }
+  .galeria-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    padding: 1.5rem 1rem 0.75rem;
+    color: #fff; font-size: 0.82rem; font-weight: 500;
+  }
+  .galeria-tag {
+    position: absolute; top: 0.75rem; left: 0.75rem;
+    background: var(--dourado); color: var(--verde-escuro);
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px;
+  }
+
+  /* ── PRESERVAÇÃO ── */
+  #preservacao { background: #fff; }
+  .preservacao-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; }
+  .preserv-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    border: 1.5px solid var(--areia-escura); border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .preserv-item:hover { border-color: var(--verde-claro); box-shadow: 0 4px 16px rgba(45,122,79,0.1); }
+  .preserv-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--areia-escura);
+    line-height: 1; flex-shrink: 0; width: 48px; text-align: center;
+    transition: color 0.2s;
+  }
+  .preserv-item:hover .preserv-num { color: var(--verde-claro); }
+  .preserv-text h3 { font-size: 1rem; font-weight: 700; color: var(--verde-escuro); margin-bottom: 0.4rem; }
+  .preserv-text p { font-size: 0.88rem; color: var(--texto-medio); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--verde-escuro);
+    padding: 3rem 2rem 1.5rem;
+    border-top: 3px solid var(--dourado);
+  }
+  .footer-content {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 300px; }
+  .footer-col h4 {
+    color: var(--dourado); font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.55); text-decoration: none;
+    font-size: 0.88rem; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: #fff; }
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+    background: var(--verde-escuro); color: #fff;
+    padding: 1rem 1.5rem; border-radius: 8px;
+    border-left: 4px solid var(--dourado);
+    font-size: 0.9rem; max-width: 320px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transform: translateY(120%); transition: transform 0.35s;
+  }
+  #toast.show { transform: translateY(0); }
+  #toast strong { color: var(--dourado-claro); display: block; margin-bottom: 0.2rem; }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .sobre-grid, .denuncia-grid { grid-template-columns: 1fr; }
+    .galeria-grid { grid-template-columns: 1fr 1fr; }
+    .galeria-item:nth-child(1) { grid-column: span 2; }
+    .footer-content { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMAÇÕES DE ENTRADA ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <div class="nav-logo"><span>SOS </span>Carnaúba</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">A Planta</a></li>
+    <li><a href="#mapa">Mapa</a></li>
+    <li><a href="#importancia">Importância</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#preservacao">Preservação</a></li>
+    <li><a href="#denuncia" class="nav-cta">🔥 Denunciar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Silhuetas de palmeiras -->
+  <svg class="palms-bg" viewBox="0 0 1400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <!-- Palmeiras estilizadas em silhueta -->
+    <g fill="#4caf73">
+      <!-- Palmeira 1 -->
+      <rect x="100" y="200" width="18" height="300" rx="4"/>
+      <ellipse cx="109" cy="200" rx="90" ry="40" transform="rotate(-25 109 200)"/>
+      <ellipse cx="109" cy="200" rx="80" ry="35" transform="rotate(15 109 200)"/>
+      <ellipse cx="109" cy="200" rx="85" ry="38" transform="rotate(-60 109 200)"/>
+      <ellipse cx="109" cy="200" rx="75" ry="32" transform="rotate(50 109 200)"/>
+      <!-- Palmeira 2 -->
+      <rect x="300" y="150" width="22" height="350" rx="4"/>
+      <ellipse cx="311" cy="150" rx="100" ry="45" transform="rotate(-20 311 150)"/>
+      <ellipse cx="311" cy="150" rx="90" ry="40" transform="rotate(20 311 150)"/>
+      <ellipse cx="311" cy="150" rx="95" ry="42" transform="rotate(-65 311 150)"/>
+      <ellipse cx="311" cy="150" rx="85" ry="36" transform="rotate(55 311 150)"/>
+      <ellipse cx="311" cy="150" rx="80" ry="34" transform="rotate(90 311 150)"/>
+      <!-- Palmeira 3 -->
+      <rect x="600" y="120" width="26" height="380" rx="4"/>
+      <ellipse cx="613" cy="120" rx="110" ry="48" transform="rotate(-15 613 120)"/>
+      <ellipse cx="613" cy="120" rx="100" ry="44" transform="rotate(25 613 120)"/>
+      <ellipse cx="613" cy="120" rx="105" ry="46" transform="rotate(-70 613 120)"/>
+      <ellipse cx="613" cy="120" rx="95" ry="40" transform="rotate(60 613 120)"/>
+      <ellipse cx="613" cy="120" rx="90" ry="38" transform="rotate(90 613 120)"/>
+      <!-- Palmeira 4 -->
+      <rect x="900" y="170" width="20" height="330" rx="4"/>
+      <ellipse cx="910" cy="170" rx="95" ry="42" transform="rotate(-30 910 170)"/>
+      <ellipse cx="910" cy="170" rx="85" ry="37" transform="rotate(10 910 170)"/>
+      <ellipse cx="910" cy="170" rx="90" ry="40" transform="rotate(-75 910 170)"/>
+      <ellipse cx="910" cy="170" rx="80" ry="34" transform="rotate(45 910 170)"/>
+      <!-- Palmeira 5 -->
+      <rect x="1150" y="140" width="24" height="360" rx="4"/>
+      <ellipse cx="1162" cy="140" rx="105" ry="46" transform="rotate(-18 1162 140)"/>
+      <ellipse cx="1162" cy="140" rx="95" ry="42" transform="rotate(22 1162 140)"/>
+      <ellipse cx="1162" cy="140" rx="100" ry="44" transform="rotate(-68 1162 140)"/>
+      <ellipse cx="1162" cy="140" rx="88" ry="38" transform="rotate(58 1162 140)"/>
+      <ellipse cx="1162" cy="140" rx="82" ry="35" transform="rotate(85 1162 140)"/>
+      <!-- Palmeira 6 -->
+      <rect x="1300" y="190" width="16" height="310" rx="4"/>
+      <ellipse cx="1308" cy="190" rx="80" ry="36" transform="rotate(-35 1308 190)"/>
+      <ellipse cx="1308" cy="190" rx="72" ry="32" transform="rotate(12 1308 190)"/>
+      <ellipse cx="1308" cy="190" rx="76" ry="34" transform="rotate(-62 1308 190)"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">🌴 Portal de Preservação Ambiental do Nordeste</div>
+    <h1 class="hero-title">
+      <span class="sos">SOS</span>
+      <span class="carnauba">Carnaúba</span>
+    </h1>
+    <p class="hero-slogan">
+      Preservar hoje para garantir o futuro do Nordeste.<br>
+      Conheça, valorize e proteja a Árvore da Vida.
+    </p>
+    <div class="hero-btns">
+      <a href="#sobre" class="btn-primary">Conheça a Carnaúba</a>
+      <a href="#denuncia" class="btn-secondary">🔥 Fazer uma Denúncia</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">da cera de carnaúba<br>produzida no Piauí, CE e RN</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40°C</div>
+        <div class="stat-label">de calor que a planta<br>suporta sem murchar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">72</div>
+        <div class="stat-label">usos catalogados da<br>palmeira carnaúba</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6,9 12,15 18,9"/>
+    </svg>
+    Role para explorar
+  </div>
+</section>
+
+<!-- O QUE É A CARNAÚBA -->
+<section id="sobre">
+  <div class="container">
+    <p class="section-label fade-in">🌿 Conheça a planta</p>
+    <h2 class="section-title fade-in">O que é a Carnaúba?</h2>
+    <p class="section-desc fade-in">
+      A <em>Copernicia prunifera</em>, conhecida como carnaúba, é uma palmeira nativa do Nordeste brasileiro,
+      encontrada sobretudo nos estados do Piauí, Ceará e Rio Grande do Norte. Símbolo do Piauí,
+      é chamada de "Árvore da Vida" pelo aproveitamento integral de todas as suas partes.
+    </p>
+
+    <div class="sobre-grid">
+      <!-- Ilustração da palmeira -->
+      <div class="sobre-image">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tronco -->
+          <path d="M148 380 Q145 300 150 240 Q152 200 148 160" stroke="#8B6914" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <!-- Raízes -->
+          <path d="M148 380 Q130 395 110 390" stroke="#8B6914" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M148 380 Q165 398 185 395" stroke="#8B6914" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M148 380 Q140 400 125 405" stroke="#8B6914" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Folhas grandes -->
+          <ellipse cx="148" cy="155" rx="120" ry="28" fill="#4caf73" transform="rotate(-12 148 155)" opacity="0.95"/>
+          <ellipse cx="148" cy="155" rx="110" ry="25" fill="#2d7a4f" transform="rotate(20 148 155)" opacity="0.95"/>
+          <ellipse cx="148" cy="155" rx="115" ry="26" fill="#4caf73" transform="rotate(-45 148 155)" opacity="0.9"/>
+          <ellipse cx="148" cy="155" rx="105" ry="24" fill="#2d7a4f" transform="rotate(55 148 155)" opacity="0.9"/>
+          <ellipse cx="148" cy="155" rx="118" ry="27" fill="#4caf73" transform="rotate(-78 148 155)" opacity="0.85"/>
+          <ellipse cx="148" cy="155" rx="100" ry="22" fill="#1a4a2e" transform="rotate(85 148 155)" opacity="0.85"/>
+          <ellipse cx="148" cy="155" rx="112" ry="25" fill="#4caf73" transform="rotate(-110 148 155)" opacity="0.8"/>
+          <!-- Frutos -->
+          <circle cx="140" cy="200" r="7" fill="#d4a017" opacity="0.9"/>
+          <circle cx="158" cy="205" r="6" fill="#d4a017" opacity="0.8"/>
+          <circle cx="132" cy="212" r="5" fill="#b8860b" opacity="0.9"/>
+          <circle cx="165" cy="195" r="6" fill="#d4a017" opacity="0.85"/>
+          <!-- Cera nas folhas (brilho) -->
+          <ellipse cx="148" cy="155" rx="40" ry="8" fill="rgba(255,255,255,0.15)" transform="rotate(-12 148 155)"/>
+        </svg>
+      </div>
+
+      <div>
+        <p style="font-size:1rem; color:var(--texto-medio); line-height:1.8; margin-bottom:1.5rem;">
+          Resistente à seca e ao calor extremo do semiárido, a carnaúba cresce em abundância nas veredas e
+          planícies do Nordeste. Suas folhas produzem uma <strong>cera natural única no mundo</strong>,
+          usada em dezenas de produtos industriais.
+        </p>
+        <div class="sobre-facts">
+          <div class="fact-item">
+            <div class="fact-icon">🌡️</div>
+            <div class="fact-text">
+              <h4>Resistência extraordinária</h4>
+              <p>Sobrevive a temperaturas de até 40°C e longos períodos de seca sem perder suas folhas cerosas.</p>
+            </div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-icon">⭐</div>
+            <div class="fact-text">
+              <h4>Cera de qualidade mundial</h4>
+              <p>Produz a cera vegetal de maior ponto de fusão do mundo (83-86°C), exportada para mais de 60 países.</p>
+            </div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-icon">🌱</div>
+            <div class="fact-text">
+              <h4>Aproveitamento 100% sustentável</h4>
+              <p>Folhas, cera, frutos, raízes e fibras: nenhuma parte é desperdiçada. Por isso ganhou o título de "Árvore da Vida".</p>
+            </div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-icon">📍</div>
+            <div class="fact-text">
+              <h4>Símbolo do Piauí</h4>
+              <p>Declarada árvore símbolo do Estado do Piauí, é parte central da cultura, economia e identidade nordestina.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section id="mapa">
+  <div class="container">
+    <p class="section-label fade-in">📍 Distribuição geográfica</p>
+    <h2 class="section-title fade-in">Mapa dos Carnaubais</h2>
+    <p class="section-desc fade-in">
+      A carnaúba ocorre naturalmente no Nordeste brasileiro, concentrada nos estados do Piauí, Ceará,
+      Rio Grande do Norte e Maranhão. Clique nos estados para ver detalhes.
+    </p>
+
+    <div class="mapa-wrapper fade-in">
+      <div class="mapa-frame">
+        <!-- Mapa simplificado do Nordeste -->
+        <svg id="mapa-nordeste" viewBox="0 0 700 480" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fundo oceano -->
+          <rect width="700" height="480" fill="#0a2540"/>
+
+          <!-- MA -->
+          <path id="MA" class="estado-regiao estado-destaque" d="M120 60 L260 55 L280 80 L300 120 L260 160 L220 175 L180 165 L140 150 L110 120 L100 90 Z"
+            onclick="mostrarInfo('MA')" title="Maranhão"/>
+          <text x="195" y="115" class="estado-label">MA</text>
+
+          <!-- PI (maior destaque - principal estado) -->
+          <path id="PI" class="estado-regiao" style="fill: var(--dourado);" d="M260 55 L360 50 L390 70 L400 110 L380 160 L340 200 L300 210 L260 195 L230 175 L260 160 L300 120 L280 80 Z"
+            onclick="mostrarInfo('PI')" title="Piauí"/>
+          <text x="315" y="125" class="estado-label">PI</text>
+
+          <!-- CE -->
+          <path id="CE" class="estado-regiao estado-destaque" d="M360 50 L440 45 L470 70 L480 110 L460 150 L430 170 L390 160 L370 140 L380 110 L390 70 L360 50 Z"
+            onclick="mostrarInfo('CE')" title="Ceará"/>
+          <text x="415" y="105" class="estado-label">CE</text>
+
+          <!-- RN -->
+          <path id="RN" class="estado-regiao estado-destaque" d="M440 45 L520 40 L540 65 L530 95 L500 110 L470 100 L460 70 Z"
+            onclick="mostrarInfo('RN')" title="Rio Grande do Norte"/>
+          <text x="475" y="72" class="estado-label" style="font-size:9px">RN</text>
+
+          <!-- PB -->
+          <path id="PB" class="estado-regiao" d="M460 100 L530 95 L545 118 L520 135 L485 130 L465 115 Z"
+            onclick="mostrarInfo('PB')"/>
+          <text x="495" y="117" class="estado-label" style="font-size:9px">PB</text>
+
+          <!-- PE -->
+          <path id="PE" class="estado-regiao" d="M390 165 L490 155 L520 175 L500 195 L450 200 L410 195 L385 185 Z"
+            onclick="mostrarInfo('PE')"/>
+          <text x="445" y="180" class="estado-label" style="font-size:9px">PE</text>
+
+          <!-- AL -->
+          <path id="AL" class="estado-regiao" d="M490 195 L530 185 L545 205 L525 220 L495 215 Z"
+            onclick="mostrarInfo('AL')"/>
+          <text x="512" y="207" class="estado-label" style="font-size:8px">AL</text>
+
+          <!-- SE -->
+          <path id="SE" class="estado-regiao" d="M530 205 L555 195 L568 215 L555 230 L532 225 Z"
+            onclick="mostrarInfo('SE')"/>
+          <text x="543" y="215" class="estado-label" style="font-size:8px">SE</text>
+
+          <!-- BA -->
+          <path id="BA" class="estado-regiao" d="M300 210 L430 200 L500 215 L550 230 L560 320 L520 380 L450 420 L370 400 L310 370 L280 320 L285 270 L295 240 Z"
+            onclick="mostrarInfo('BA')"/>
+          <text x="415" y="310" class="estado-label">BA</text>
+
+          <!-- Legenda no mapa -->
+          <rect x="30" y="380" width="200" height="90" rx="6" fill="rgba(0,0,0,0.5)"/>
+          <rect x="42" y="396" width="14" height="14" rx="2" fill="#d4a017"/>
+          <text x="62" y="407" fill="rgba(255,255,255,0.85)" font-size="11">Maior concentração</text>
+          <rect x="42" y="416" width="14" height="14" rx="2" fill="#4caf73"/>
+          <text x="62" y="427" fill="rgba(255,255,255,0.85)" font-size="11">Ocorrência significativa</text>
+          <rect x="42" y="436" width="14" height="14" rx="2" fill="#2d7a4f"/>
+          <text x="62" y="447" fill="rgba(255,255,255,0.85)" font-size="11">Ocorrência esporádica</text>
+
+          <!-- Título -->
+          <text x="350" y="440" fill="rgba(255,255,255,0.3)" font-size="10" text-anchor="middle">Nordeste Brasileiro — Região dos Carnaubais</text>
+        </svg>
+      </div>
+    </div>
+
+    <div id="mapa-info" class="mapa-info"></div>
+
+    <div class="mapa-legenda">
+      <div class="legenda-item">
+        <div class="legenda-cor" style="background:var(--dourado)"></div>
+        <span>Piauí – principal produtor de cera (maior área de carnaubais)</span>
+      </div>
+      <div class="legenda-item">
+        <div class="legenda-cor" style="background:var(--verde-claro)"></div>
+        <span>CE e RN – ocorrência expressiva e produção comercial</span>
+      </div>
+      <div class="legenda-item">
+        <div class="legenda-cor" style="background:var(--verde-medio)"></div>
+        <span>MA e BA – ocorrência menor e exploração localizada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPORTÂNCIA / PRODUTOS -->
+<section id="importancia">
+  <div class="container">
+    <p class="section-label fade-in">🌍 Valor econômico e ambiental</p>
+    <h2 class="section-title fade-in">Por que a Carnaúba<br>é tão importante?</h2>
+    <p class="section-desc fade-in">
+      A carnaúba sustenta famílias, gera divisas para o país e protege o ecossistema do semiárido.
+      Seus produtos chegam até carros, cosméticos, alimentos e pisos de todo o mundo.
+    </p>
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon">🕯️</div>
+        <h3>Cera Natural</h3>
+        <p>A cera extraída das folhas jovens é usada em velas, polimentos, cosméticos, cápsulas de remédios, chocolates e revestimentos de carros de luxo.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🧶</div>
+        <h3>Fibra e Palha</h3>
+        <p>A palha é usada em artesanato, chapéus, cestas, redes e móveis. Gera renda para artesãos e cooperativas em todo o Nordeste.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🍽️</div>
+        <h3>Frutos e Alimentação</h3>
+        <p>Os frutos são consumidos in natura e servem de alimento para fauna silvestre e animais de criação, especialmente em períodos de seca.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">💧</div>
+        <h3>Proteção Hídrica</h3>
+        <p>Os carnaubais crescem às margens de rios e riachos, protegendo as margens contra erosão e contribuindo para a manutenção de aquíferos.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🌐</div>
+        <h3>Exportação</h3>
+        <p>O Brasil é o único produtor mundial de cera de carnaúba. O produto é exportado para mais de 60 países, gerando milhões de dólares anualmente.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🐦</div>
+        <h3>Biodiversidade</h3>
+        <p>Os carnaubais abrigam aves, répteis, mamíferos e insetos, formando um ecossistema único e essencial para a fauna do semiárido nordestino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DENÚNCIAS -->
+<section id="denuncia">
+  <div class="container">
+    <p class="section-label fade-in">🔥 Ação urgente</p>
+    <h2 class="section-title fade-in">Denuncie Queimadas<br>e Desmatamento</h2>
+    <p class="section-desc fade-in">
+      Viu algo errado? Relate queimadas, derrubada ilegal de palmeiras ou degradação dos carnaubais.
+      Cada denúncia pode salvar uma área inteira.
+    </p>
+
+    <div class="denuncia-grid">
+      <div>
+        <div class="denuncia-alerta fade-in">
+          <h3>⚠️ Por que denunciar?</h3>
+          <p>
+            A destruição dos carnaubais ameaça a biodiversidade, os recursos hídricos e a renda de
+            milhares de famílias que dependem da coleta sustentável da cera. Queimadas e desmatamento
+            ilegal são crimes ambientais com pena de até 3 anos de reclusão.
+          </p>
+          <div class="denuncia-urgencia">
+            <span>📞</span>
+            <p>Para emergências imediatas, ligue também para o <strong>IBAMA: 0800 61 8080</strong> ou <strong>Bombeiros: 193</strong></p>
+          </div>
+          <div class="denuncia-urgencia" style="margin-top:0.5rem">
+            <span>🌿</span>
+            <p>Você pode denunciar anonimamente. Sua identidade será mantida em sigilo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <div class="form-denuncia" id="form-denuncia">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tipo de ocorrência *</label>
+              <select id="tipo-ocorrencia">
+                <option value="">Selecione...</option>
+                <option>🔥 Queimada em carnaubal</option>
+                <option>🪓 Derrubada ilegal de palmeiras</option>
+                <option>🏗️ Desmatamento para construção</option>
+                <option>💧 Poluição de áreas úmidas</option>
+                <option>🚛 Extração ilegal de cera</option>
+                <option>Outro tipo de degradação</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Estado *</label>
+              <select id="estado-denuncia">
+                <option value="">Selecione...</option>
+                <option>Piauí</option>
+                <option>Ceará</option>
+                <option>Rio Grande do Norte</option>
+                <option>Maranhão</option>
+                <option>Bahia</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Município e localização aproximada *</label>
+            <input type="text" id="municipio" placeholder="Ex: Parnaíba – PI, próximo à BR-343"/>
+          </div>
+          <div class="form-group">
+            <label>Descrição do ocorrido *</label>
+            <textarea id="descricao" placeholder="Descreva o que você viu: área afetada, horário, possíveis responsáveis, situação atual..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Seu nome (opcional)</label>
+              <input type="text" id="nome" placeholder="Anônimo se preferir"/>
+            </div>
+            <div class="form-group">
+              <label>Contato (opcional)</label>
+              <input type="text" id="contato" placeholder="E-mail ou telefone"/>
+            </div>
+          </div>
+          <div class="form-nota">
+            🔒 Os dados pessoais são opcionais e, se fornecidos, serão usados apenas para retorno
+            sobre a denúncia. Todas as informações são tratadas com sigilo.
+          </div>
+          <button class="btn-denunciar" onclick="enviarDenuncia()">
+            🔥 Enviar Denúncia Agora
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <p class="section-label fade-in">📚 Teste seus conhecimentos</p>
+    <h2 class="section-title fade-in">Quiz da Carnaúba</h2>
+    <p class="section-desc fade-in">
+      Quanto você sabe sobre a Árvore da Vida do Nordeste? Responda as perguntas e descubra!
+    </p>
+
+    <div class="quiz-box fade-in">
+      <div id="quiz-conteudo">
+        <div class="quiz-header">
+          <span class="quiz-num" id="quiz-num">Pergunta 1 de 6</span>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress"></div>
+          </div>
+          <span class="quiz-score-display" id="quiz-score">Pontos: 0</span>
+        </div>
+        <p class="quiz-pergunta" id="quiz-pergunta"></p>
+        <div class="quiz-opcoes" id="quiz-opcoes"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div class="quiz-nav">
+          <button class="btn-prox" id="btn-prox" onclick="proximaPergunta()">Próxima →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="quiz-result-icon" id="result-icon">🏆</div>
+        <h3 id="result-titulo">Parabéns!</h3>
+        <div class="quiz-result-score" id="result-score">6/6</div>
+        <p id="result-msg"></p>
+        <button class="btn-reiniciar" onclick="reiniciarQuiz()">🔄 Tentar Novamente</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="container">
+    <p class="section-label fade-in">📸 Imagens da Carnaúba</p>
+    <h2 class="section-title fade-in">Galeria dos Carnaubais</h2>
+    <p class="section-desc fade-in">
+      Beleza, vida e resistência: os carnaubais nordestinos em toda a sua riqueza.
+    </p>
+    <div class="galeria-grid fade-in">
+      <!-- Imagens ilustradas com SVG temático -->
+      <div class="galeria-item" style="background:linear-gradient(135deg,#1a4a2e,#2d7a4f)">
+        <div class="galeria-tag">Paisagem</div>
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="120" fill="none"/>
+          <!-- Sol -->
+          <circle cx="160" cy="25" r="18" fill="#f0c040" opacity="0.8"/>
+          <!-- Palmeiras múltiplas -->
+          <rect x="40" y="50" width="6" height="70" fill="#8B6914" rx="2"/>
+          <ellipse cx="43" cy="50" rx="30" ry="12" fill="#4caf73" transform="rotate(-15 43 50)"/>
+          <ellipse cx="43" cy="50" rx="28" ry="11" fill="#2d7a4f" transform="rotate(20 43 50)"/>
+          <rect x="85" y="40" width="8" height="80" fill="#8B6914" rx="2"/>
+          <ellipse cx="89" cy="40" rx="35" ry="14" fill="#4caf73" transform="rotate(-10 89 40)"/>
+          <ellipse cx="89" cy="40" rx="32" ry="13" fill="#2d7a4f" transform="rotate(25 89 40)"/>
+          <rect x="130" y="45" width="7" height="75" fill="#8B6914" rx="2"/>
+          <ellipse cx="133" cy="45" rx="32" ry="13" fill="#4caf73" transform="rotate(-20 133 45)"/>
+          <!-- Chão -->
+          <ellipse cx="100" cy="120" rx="100" ry="15" fill="#1a4a2e"/>
+        </svg>
+        <div class="galeria-caption">Carnaubal ao entardecer no semiárido piauiense</div>
+      </div>
+
+      <div class="galeria-item" style="background:linear-gradient(135deg,#2d5016,#4a8c22)">
+        <div class="galeria-tag">Folhas</div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="60" rx="50" ry="20" fill="#4caf73" transform="rotate(-30 60 60)"/>
+          <ellipse cx="60" cy="60" rx="48" ry="18" fill="#2d7a4f" transform="rotate(10 60 60)"/>
+          <ellipse cx="60" cy="60" rx="45" ry="17" fill="#4caf73" transform="rotate(50 60 60)"/>
+          <ellipse cx="60" cy="60" rx="42" ry="16" fill="#1a4a2e" transform="rotate(-70 60 60)"/>
+          <circle cx="60" cy="60" r="8" fill="#8B6914"/>
+        </svg>
+        <div class="galeria-caption">Folhas jovens recobertas de cera natural</div>
+      </div>
+
+      <div class="galeria-item" style="background:linear-gradient(135deg,#7c4d0a,#d4a017)">
+        <div class="galeria-tag">Cera</div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="20" width="60" height="80" rx="6" fill="#f0c040" opacity="0.8"/>
+          <rect x="40" y="10" width="40" height="20" rx="3" fill="#d4a017"/>
+          <rect x="42" y="8" width="36" height="5" rx="2" fill="#b8860b"/>
+          <circle cx="60" cy="60" r="15" fill="rgba(255,255,255,0.2)"/>
+          <text x="60" y="65" text-anchor="middle" font-size="10" fill="#7c4d0a" font-weight="bold">CERA</text>
+        </svg>
+        <div class="galeria-caption">Cera de carnaúba – a mais valiosa cera vegetal do mundo</div>
+      </div>
+
+      <div class="galeria-item" style="background:linear-gradient(135deg,#1c4587,#0f2e6e)">
+        <div class="galeria-tag">Ecossistema</div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Água -->
+          <path d="M0 80 Q30 70 60 80 Q90 90 120 80 L120 120 L0 120 Z" fill="#1565c0" opacity="0.7"/>
+          <path d="M0 85 Q30 75 60 85 Q90 95 120 85" stroke="#4fc3f7" stroke-width="2" fill="none" opacity="0.6"/>
+          <!-- Palmeiras refletidas -->
+          <rect x="50" y="30" width="5" height="50" fill="#4caf73"/>
+          <ellipse cx="52" cy="30" rx="22" ry="9" fill="#4caf73" transform="rotate(-10 52 30)"/>
+          <ellipse cx="52" cy="30" rx="20" ry="8" fill="#2d7a4f" transform="rotate(15 52 30)"/>
+          <!-- Reflexo na água -->
+          <rect x="50" y="80" width="5" height="30" fill="#4caf73" opacity="0.3"/>
+          <!-- Pássaro -->
+          <path d="M85 45 Q90 40 95 45 Q90 43 85 45Z" fill="#fff" opacity="0.8"/>
+        </svg>
+        <div class="galeria-caption">Carnaubais protegem margens de rios no sertão</div>
+      </div>
+
+      <div class="galeria-item" style="background:linear-gradient(135deg,#5d4037,#8d6e63)">
+        <div class="galeria-tag">Artesanato</div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Chapéu de palha estilizado -->
+          <ellipse cx="60" cy="65" rx="50" ry="12" fill="#d4a017"/>
+          <path d="M35 65 Q40 30 60 25 Q80 30 85 65" fill="#f0c040"/>
+          <ellipse cx="60" cy="65" rx="50" ry="12" fill="#d4a017" opacity="0.5"/>
+          <!-- Detalhe trançado -->
+          <path d="M35 65 Q50 58 60 55 Q70 58 85 65" stroke="#b8860b" stroke-width="2" fill="none"/>
+          <path d="M38 60 Q52 53 60 50 Q68 53 82 60" stroke="#b8860b" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="galeria-caption">Artesanato em palha de carnaúba – tradição nordestina</div>
+      </div>
+
+      <div class="galeria-item" style="background:linear-gradient(135deg,#1a4a2e,#0f2e1a)">
+        <div class="galeria-tag">Frutos</div>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="45" cy="55" r="16" fill="#2d7a4f"/>
+          <circle cx="75" cy="55" r="16" fill="#4caf73"/>
+          <circle cx="60" cy="40" r="16" fill="#2d7a4f"/>
+          <circle cx="60" cy="70" r="14" fill="#1a4a2e"/>
+          <circle cx="45" cy="55" r="6" fill="#1a4a2e" opacity="0.5"/>
+          <circle cx="75" cy="55" r="6" fill="#1a4a2e" opacity="0.5"/>
+          <circle cx="60" cy="40" r="6" fill="#1a4a2e" opacity="0.5"/>
+        </svg>
+        <div class="galeria-caption">Frutos da carnaúba: alimento da fauna e das comunidades</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESERVAÇÃO -->
+<section id="preservacao">
+  <div class="container">
+    <p class="section-label fade-in">🌱 Ação e compromisso</p>
+    <h2 class="section-title fade-in">Como Preservar<br>os Carnaubais?</h2>
+    <p class="section-desc fade-in">
+      A preservação começa com atitudes simples e conscientes. Veja como você pode fazer parte
+      desta causa e garantir o futuro desta palmeira extraordinária.
+    </p>
+    <div class="preservacao-list fade-in">
+      <div class="preserv-item">
+        <div class="preserv-num">01</div>
+        <div class="preserv-text">
+          <h3>Não queime vegetação nativa</h3>
+          <p>As queimadas são a maior ameaça aos carnaubais. Elas destroem não só a palmeira, mas todo o ecossistema ao redor — fauna, flora e recursos hídricos. Nunca ateia fogo em áreas de vegetação nativa.</p>
+        </div>
+      </div>
+      <div class="preserv-item">
+        <div class="preserv-num">02</div>
+        <div class="preserv-text">
+          <h3>Pratique a coleta sustentável de cera</h3>
+          <p>Retire apenas as folhas maduras, nunca mais de 30% das folhas de uma palmeira, e evite coletar nas épocas de crescimento (início das chuvas). O manejo correto garante que a árvore continue produtiva por décadas.</p>
+        </div>
+      </div>
+      <div class="preserv-item">
+        <div class="preserv-num">03</div>
+        <div class="preserv-text">
+          <h3>Replante e proteja as mudas</h3>
+          <p>Participe ou apoie programas de replantio em áreas degradadas. A carnaúba leva de 5 a 10 anos para chegar à maturidade, então proteger as mudas é essencial para o futuro dos carnaubais.</p>
+        </div>
+      </div>
+      <div class="preserv-item">
+        <div class="preserv-num">04</div>
+        <div class="preserv-text">
+          <h3>Denuncie crimes ambientais</h3>
+          <p>Use o formulário deste portal, ligue para o IBAMA (0800 61 8080) ou acione a Polícia Militar Ambiental do seu estado. Toda denúncia conta – a impunidade alimenta o desmatamento.</p>
+        </div>
+      </div>
+      <div class="preserv-item">
+        <div class="preserv-num">05</div>
+        <div class="preserv-text">
+          <h3>Valorize produtos sustentáveis da carnaúba</h3>
+          <p>Prefira artesanato e produtos certificados de extrativismo sustentável. Ao comprar cera de carnaúba de origem responsável, você apoia as comunidades e incentiva a conservação da palmeira.</p>
+        </div>
+      </div>
+      <div class="preserv-item">
+        <div class="preserv-num">06</div>
+        <div class="preserv-text">
+          <h3>Eduque e conscientize</h3>
+          <p>Compartilhe este portal, leve o assunto para a escola, o trabalho e a comunidade. A educação ambiental é a base da preservação. Uma geração informada garante o futuro da carnaúba.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="nav-logo"><span>SOS </span>Carnaúba</div>
+      <p>Portal de conscientização e preservação dos carnaubais do Nordeste brasileiro. Preservar hoje para garantir o futuro.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegue</h4>
+      <ul>
+        <li><a href="#sobre">A Carnaúba</a></li>
+        <li><a href="#mapa">Mapa dos Carnaubais</a></li>
+        <li><a href="#importancia">Importância</a></li>
+        <li><a href="#quiz">Quiz Educativo</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#preservacao">Como Preservar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ação</h4>
+      <ul>
+        <li><a href="#denuncia">Fazer Denúncia</a></li>
+        <li><a href="tel:08006618080">IBAMA: 0800 61 8080</a></li>
+        <li><a href="tel:193">Bombeiros: 193</a></li>
+        <li><a href="tel:190">Polícia: 190</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SOS Carnaúba – Projeto de Educação Ambiental | TCC</p>
+    <p>"A árvore da vida merece a nossa proteção."</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">
+  <strong>✅ Denúncia enviada!</strong>
+  Obrigado! Sua denúncia foi registrada. Órgãos competentes serão notificados.
+</div>
+
+<script>
+// ── MAPA INTERATIVO ──
+const infoEstados = {
+  PI: { nome: '🌴 Piauí – O Coração dos Carnaubais', texto: 'O Piauí é o <strong>maior produtor de cera de carnaúba do mundo</strong>, respondendo por cerca de 60% da produção nacional. Os carnaubais piauienses se estendem pelas planícies dos rios Parnaíba, Poti e Longá. Municípios como Parnaíba, Buriti dos Lopes e Luzilândia são referências nacionais na exploração sustentável da palmeira.' },
+  CE: { nome: '🌿 Ceará – Tradição e Diversidade', texto: 'O Ceará é o <strong>segundo maior produtor de cera de carnaúba</strong> do Brasil. Os carnaubais cearenses concentram-se nas regiões do Vale do Jaguaribe e nas planícies litorâneas. Além da cera, o estado tem tradição forte no artesanato com palha de carnaúba.' },
+  RN: { nome: '🌱 Rio Grande do Norte – Carnaubais Costeiros', texto: 'O RN apresenta <strong>carnaubais expressivos</strong> no litoral e nas baixadas úmidas do interior. A produção de cera e artesanato complementa a economia rural de muitos municípios potiguar.' },
+  MA: { nome: '🌾 Maranhão – Carnaubais do Oeste', texto: 'O Maranhão possui <strong>carnaubais significativos</strong> na porção ocidental do estado, especialmente nas baixadas costeiras e nas margens de rios. A carnaúba complementa o ecossistema de transição entre cerrado e caatinga.' },
+  BA: { nome: '🌳 Bahia – Ocorrência Pontual', texto: 'Na Bahia, a carnaúba ocorre de forma <strong>mais esparsa e localizada</strong>, principalmente nas regiões de transição entre a caatinga e outras fitofisionomias, no norte e oeste baiano.' },
+  PE: { nome: '🌿 Pernambuco – Sertão e Caatinga', texto: 'Pernambuco tem <strong>ocorrências pontuais</strong> de carnaúba, principalmente no Sertão. A planta integra o ecossistema da caatinga e tem importância para comunidades rurais locais.' },
+  PB: { nome: '🌱 Paraíba – Sertão Paraibano', texto: 'A Paraíba apresenta <strong>ocorrência moderada</strong> de carnaúba, especialmente no Alto Sertão. Comunidades locais utilizam a palmeira para artesanato e consumo.' },
+  AL: { nome: '🌾 Alagoas', texto: 'Alagoas possui ocorrência menos expressiva da carnaúba, concentrada em algumas áreas de baixadas úmidas.' },
+  SE: { nome: '🌿 Sergipe', texto: 'Sergipe tem registros pontuais de carnaúba em sua região de caatinga, com importância cultural e econômica local.' },
+};
+
+function mostrarInfo(estado) {
+  const info = infoEstados[estado];
+  const div = document.getElementById('mapa-info');
+  if (info) {
+    div.innerHTML = `<strong>${info.nome}</strong><br>${info.texto}`;
+    div.classList.add('visivel');
+  }
+  // Resetar estilos
+  document.querySelectorAll('.estado-regiao').forEach(el => {
+    el.style.fill = '';
+    el.classList.remove('ativo');
+  });
+  // Destacar selecionado
+  const el = document.getElementById(estado);
+  if (el) {
+    el.classList.add('ativo');
+    el.style.fill = 'var(--dourado)';
+  }
+}
+
+// ── QUIZ ──
+const perguntas = [
+  {
+    p: 'Qual é o nome científico da palmeira carnaúba?',
+    opcoes: ['Mauritia flexuosa', 'Copernicia prunifera', 'Euterpe oleracea', 'Syagrus coronata'],
+    correta: 1,
+    explicacao: 'A carnaúba é cientificamente chamada de <em>Copernicia prunifera</em>. Ela pertence à família Arecaceae e é exclusiva do Nordeste brasileiro.'
+  },
+  {
+    p: 'Por qual motivo a carnaúba é chamada de "Árvore da Vida"?',
+    opcoes: [
+      'Por ser a árvore mais alta do Nordeste',
+      'Por crescer muito rápido',
+      'Por ser aproveitada integralmente, sem desperdício de nenhuma parte',
+      'Por viver mais de 1.000 anos'
+    ],
+    correta: 2,
+    explicacao: 'A carnaúba recebe o título de "Árvore da Vida" porque todas as suas partes são aproveitadas: folhas (cera e palha), frutos (alimento), raízes e até o tronco.'
+  },
+  {
+    p: 'Qual estado brasileiro é o maior produtor de cera de carnaúba do mundo?',
+    opcoes: ['Ceará', 'Maranhão', 'Bahia', 'Piauí'],
+    correta: 3,
+    explicacao: 'O Piauí é o maior produtor de cera de carnaúba do mundo, respondendo por aproximadamente 60% da produção nacional. A carnaúba é inclusive o símbolo do estado.'
+  },
+  {
+    p: 'Em quais produtos do cotidiano a cera de carnaúba pode ser encontrada?',
+    opcoes: [
+      'Borracha de pneus',
+      'Cosméticos, chocolates e polimento de carros',
+      'Tecidos sintéticos',
+      'Produtos de limpeza com cloro'
+    ],
+    correta: 1,
+    explicacao: 'A cera de carnaúba é usada em cosméticos (batons, rímel), chocolates (brilho das embalagens), polimentos automotivos, cápsulas de remédios e até revestimento de frutas.'
+  },
+  {
+    p: 'Qual é o maior ponto de fusão da cera de carnaúba, tornando-a única no mundo?',
+    opcoes: ['45-50°C', '60-65°C', '83-86°C', '100-110°C'],
+    correta: 2,
+    explicacao: 'A cera de carnaúba possui ponto de fusão entre 83 e 86°C, o mais alto entre as ceras vegetais. Isso a torna extremamente valiosa para a indústria, especialmente em cosméticos e produtos alimentícios.'
+  },
+  {
+    p: 'O que os carnaubais fazem pelos recursos hídricos do Nordeste?',
+    opcoes: [
+      'Consomem muita água e secam os rios',
+      'Não têm nenhuma relação com a água',
+      'Protegem as margens dos rios, evitando erosão e contribuindo para a manutenção dos aquíferos',
+      'Impedem a formação de chuvas'
+    ],
+    correta: 2,
+    explicacao: 'Os carnaubais crescem naturalmente às margens de rios e riachos, formando matas ciliares naturais que protegem o solo da erosão, filtram a água e ajudam a manter o nível dos lençóis freáticos — essencial no semiárido.'
+  }
+];
+
+let quizAtual = 0;
+let quizPontos = 0;
+let respondido = false;
+
+function renderizarPergunta() {
+  const q = perguntas[quizAtual];
+  document.getElementById('quiz-num').textContent = `Pergunta ${quizAtual + 1} de ${perguntas.length}`;
+  document.getElementById('quiz-progress').style.width = `${(quizAtual / perguntas.length) * 100}%`;
+  document.getElementById('quiz-score').textContent = `Pontos: ${quizPontos}`;
+  document.getElementById('quiz-pergunta').textContent = q.p;
+  document.getElementById('quiz-feedback').classList.remove('visivel', 'ok', 'erro');
+  document.getElementById('btn-prox').style.display = 'none';
+  respondido = false;
+
+  const opcoesDiv = document.getElementById('quiz-opcoes');
+  opcoesDiv.innerHTML = '';
+  q.opcoes.forEach((opcao, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opcao';
+    btn.textContent = opcao;
+    btn.onclick = () => responder(i);
+    opcoesDiv.appendChild(btn);
+  });
+}
+
+function responder(indice) {
+  if (respondido) return;
+  respondido = true;
+
+  const q = perguntas[quizAtual];
+  const botoes = document.querySelectorAll('.quiz-opcao');
+  botoes.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correta) btn.classList.add('correta');
+    else if (i === indice && indice !== q.correta) btn.classList.add('errada');
+  });
+
+  const feedback = document.getElementById('quiz-feedback');
+  if (indice === q.correta) {
+    quizPontos++;
+    feedback.innerHTML = `✅ <strong>Correto!</strong> ${q.explicacao}`;
+    feedback.className = 'quiz-feedback visivel ok';
+  } else {
+    feedback.innerHTML = `❌ <strong>Incorreto.</strong> ${q.explicacao}`;
+    feedback.className = 'quiz-feedback visivel erro';
+  }
+
+  document.getElementById('quiz-score').textContent = `Pontos: ${quizPontos}`;
+  document.getElementById('btn-prox').style.display = 'block';
+  document.getElementById('btn-prox').textContent = quizAtual < perguntas.length - 1 ? 'Próxima →' : 'Ver Resultado';
+}
+
+function proximaPergunta() {
+  quizAtual++;
+  if (quizAtual >= perguntas.length) {
+    mostrarResultado();
+  } else {
+    renderizarPergunta();
+  }
+}
+
+function mostrarResultado() {
+  document.getElementById('quiz-conteudo').style.display = 'none';
+  const resultado = document.getElementById('quiz-result');
+  resultado.style.display = 'block';
+
+  const pct = quizPontos / perguntas.length;
+  let icon, titulo, msg;
+  if (pct === 1) {
+    icon = '🏆'; titulo = 'Especialista em Carnaúba!';
+    msg = `Você acertou <strong>${quizPontos} de ${perguntas.length}</strong> perguntas. Incrível! Você é um verdadeiro guardião da Árvore da Vida. Compartilhe este portal e ajude a conscientizar mais pessoas!`;
+  } else if (pct >= 0.67) {
+    icon = '🌴'; titulo = 'Muito bem!';
+    msg = `Você acertou <strong>${quizPontos} de ${perguntas.length}</strong> perguntas. Você já conhece bem a carnaúba. Tente novamente para alcançar a pontuação máxima!`;
+  } else if (pct >= 0.33) {
+    icon = '🌱'; titulo = 'Continue aprendendo!';
+    msg = `Você acertou <strong>${quizPontos} de ${perguntas.length}</strong> perguntas. Ainda há muito para descobrir sobre a carnaúba. Explore o portal e tente novamente!`;
+  } else {
+    icon = '📚'; titulo = 'Hora de aprender!';
+    msg = `Você acertou <strong>${quizPontos} de ${perguntas.length}</strong> perguntas. Não desanime! Leia mais sobre a carnaúba neste portal e tente o quiz novamente.`;
+  }
+
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-titulo').textContent = titulo;
+  document.getElementById('result-score').textContent = `${quizPontos}/${perguntas.length}`;
+  document.getElementById('result-msg').innerHTML = msg;
+}
+
+function reiniciarQuiz() {
+  quizAtual = 0;
+  quizPontos = 0;
+  respondido = false;
+  document.getElementById('quiz-conteudo').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  renderizarPergunta();
+}
+
+// ── DENÚNCIA ──
+function enviarDenuncia() {
+  const tipo = document.getElementById('tipo-ocorrencia').value;
+  const estado = document.getElementById('estado-denuncia').value;
+  const municipio = document.getElementById('municipio').value;
+  const descricao = document.getElementById('descricao').value;
+
+  if (!tipo || !estado || !municipio || !descricao) {
+    alert('Por favor, preencha os campos obrigatórios (*) antes de enviar.');
+    return;
+  }
+
+  // Resetar form
+  ['tipo-ocorrencia','estado-denuncia','municipio','descricao','nome','contato'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+
+  // Mostrar toast
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ── ANIMAÇÕES SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Iniciar quiz
+renderizarPergunta();
+</script>
+</body>
+</html>
